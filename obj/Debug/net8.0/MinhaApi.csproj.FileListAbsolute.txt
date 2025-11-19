@@ -31,3 +31,4 @@
 /home/debian/Documentos/Projetos/MinhaApi/obj/Debug/net8.0/MinhaApi.pdb
 /home/debian/Documentos/Projetos/MinhaApi/obj/Debug/net8.0/MinhaApi.genruntimeconfig.cache
 /home/debian/Documentos/Projetos/MinhaApi/obj/Debug/net8.0/ref/MinhaApi.dll
+/home/debian/Documentos/Projetos/MinhaApi/obj/Debug/net8.0/MinhaApi.sourcelink.json

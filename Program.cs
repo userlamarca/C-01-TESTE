@@ -1,15 +1,31 @@
+
 using System;
 using System.Net.Http;
 using System.Threading.Tasks;
-using System.Text.Json;      
+using System.Text.Json;
 using System.Collections.Generic;
 
 class Program
 {
+
+    static void PrintBanner()
+    {
+        var banner =
+@"     _____ _____  _____    _____  ______   _____ _   _ ______ ____  
+      / ____|  __ \|  __ \  |  __ \|  ____| |_   _| \ | |  ____/ __ \ 
+     | |  __| |__) | |  | | | |  | | |__      | | |  \| | |__ | |  | |
+     | | |_ |  _  /| |  | | | |  | |  __|     | | | . ` |  __|| |  | |
+     | |__| | | \ \| |__| | | |__| | |____   _| |_| |\  | |   | |__| |
+      \_____|_|  \_\_____/  |_____/|______| |_____|_| \_|_|    \____/ 
+                                                                       ";
+
+        Console.WriteLine(banner);
+    }
+
     static async Task Main()
     {
+        PrintBanner();
         using var client = new HttpClient();
-
         try
         {
             var url = "https://jsonplaceholder.typicode.com/users";
@@ -18,12 +34,12 @@ class Program
 
             var content = await response.Content.ReadAsStringAsync();
 
-            var users = JsonSerializer.Deserialize<List<User>>(content);
+            var users = JsonSerializer.Deserialize<List<user>>(content);
             string[] emails = "@gmail.com,@yahoo.com,@hotmail.com,@outlook.com,@live.com,@tutamail.com,@protonmail.com".Split(',');
             foreach (var user in users)
             {
-                 Random rnd = new Random(); 
-                int final_email = rnd.Next(0,7);
+                Random rnd = new Random();
+                int final_email = rnd.Next(0, 7);
                 long numero11Digitos = (long)(rnd.NextDouble() * 9_000_000_000_00L) + 1_000_000_000_00L;
                 string s = numero11Digitos.ToString("D11");
                 string cpf = $"{s.Substring(0, 3)}.{s.Substring(3, 3)}.{s.Substring(6, 3)}-{s.Substring(9, 2)}";
@@ -39,10 +55,3 @@ class Program
     }
 }
 
-public class User
-{
-    public int id { get; set; }
-    public string name { get; set; }
-    public string username { get; set; }
-    public string email { get; set; }
-}
